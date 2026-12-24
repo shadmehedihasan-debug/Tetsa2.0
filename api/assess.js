@@ -42,11 +42,11 @@ Reply with JSON only: {"status": "Alert" or "Safe", "risk_score": 1-10, "summary
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 7000);
   try {
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST', signal: ctl.signal,
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }),
+      body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json' } }),
     });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = JSON.parse((await r.json()).candidates[0].content.parts[0].text);

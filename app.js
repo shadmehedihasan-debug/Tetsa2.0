@@ -78,7 +78,7 @@
     mode = sure.length ? 'confirmed' : cands.length ? 'candidate' : persons.length ? 'tracking' : (patrol && aimer.idle > CFG.idle) ? 'patrol' : 'idle';
     light = armed && (cands.length > 0 || sure.length > 0);
     const now = Date.now();
-    for (const w of sure) if (!w.alerted) { w.alerted = true; if (now - (lastAlert[w.label] || 0) > 60000) { lastAlert[w.label] = now; raise(w.label, lastConf(w), w.box, holder(w, persons), false); } }
+    for (const w of sure) if (!w.alerted && now - (lastAlert[w.label] || 0) > 60000) { w.alerted = true; lastAlert[w.label] = now; raise(w.label, lastConf(w), w.box, holder(w, persons), false); }
     counts = {}; if (overlay.width !== W) { overlay.width = W; overlay.height = H; }
     octx.clearRect(0, 0, W, H);
     const lw = Math.max(3, W / 240), fs = Math.max(14, W / 48);
