@@ -18,7 +18,7 @@ function nms(dets) {
 
 class Detector {
   async load(url) {
-    this.sess = await ort.InferenceSession.create(url, { executionProviders: ['wasm'] });
+   this.sess = await ort.InferenceSession.create(url, { executionProviders: ['webgpu', 'wasm'] });
     for (const n of ['weapon_out', 'human_out'])
       if (!this.sess.outputNames.includes(n)) throw new Error('This is not threat_detector.onnx (missing ' + n + ')');
     const cv = document.createElement('canvas'); cv.width = cv.height = SIZE;
